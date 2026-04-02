@@ -26,8 +26,8 @@ The project also includes:
 
 # Technology Stack
 
-* Java 17
-* Spring Boot 3
+* Java 21
+* Spring Boot 3.x
 * Spring Web
 * Spring Data JPA
 * H2 Database
