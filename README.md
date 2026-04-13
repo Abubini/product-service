@@ -4,7 +4,7 @@
 
 ## Overview
 
-This project is a simple enterprise-style RESTful microservice built using **Spring Boot 3** and **Java 17**.
+This project is a simple enterprise-style RESTful microservice built using **Spring Boot 3** and **Java 21**.
 The service provides a basic **Product API** that allows clients to create products and retrieve product data through HTTP endpoints.
 
 The application demonstrates a standard **layered enterprise architecture** consisting of:
@@ -230,6 +230,12 @@ All tests should pass successfully.
 The tests verify the service layer using **Mockito mocks** to simulate database behavior.
 
 ---
+### swager ui screenshot
+* Interactive Swagger UI: http://localhost:8080/swagger-ui.html 
+* Raw OpenAPI 3.0 JSON spec: http://localhost:8080/api-docs
+![img.png](images/img.png)
+
+--- 
 
 # Continuous Integration
 
@@ -252,75 +258,8 @@ Every push to the `main` branch automatically triggers the pipeline.
 
 ---
 
-# Reflection Questions
 
-## 1. What is the purpose of the Service layer?
 
-The service layer contains the business logic of the application.
-It acts as an intermediary between controllers and repositories.
 
-Controllers should never access repositories directly because this would mix HTTP handling with business logic.
-Using a service layer improves maintainability, testability, and separation of concerns.
 
----
 
-## 2. Why do enterprise systems use layered architecture?
-
-Layered architecture separates responsibilities into different components.
-This makes the system easier to maintain, test, and scale.
-
-Benefits include:
-
-* Cleaner code organization
-* Easier testing
-* Reduced coupling between components
-* Easier replacement of individual layers
-
-Without layers, all logic would be mixed in a single class, making the system difficult to manage.
-
----
-
-## 3. Advantages of Spring Data JPA over JDBC
-
-Spring Data JPA simplifies database access by eliminating much of the boilerplate code required in JDBC.
-
-Advantages include:
-
-1. Automatic CRUD method generation (save, findAll, delete, etc.)
-2. Automatic query generation based on method names
-3. Object-relational mapping between Java objects and database tables
-4. Integration with Spring dependency injection and transaction management
-
----
-
-## 4. Why use mocks in unit tests?
-
-Mocks allow us to isolate the class being tested from its dependencies.
-
-Using a mock repository ensures that:
-
-* Tests run faster
-* Tests do not depend on a real database
-* Test results are deterministic
-
-This ensures the unit test focuses only on the logic inside the service layer.
-
----
-
-## 5. Difference between `create-drop` and `update`
-
-`create-drop` recreates the database schema every time the application starts and deletes it when the application stops.
-It is useful during development and testing.
-
-`update` updates the existing database schema without deleting data.
-It is useful when working with persistent databases during development.
-
-In production environments, schema migrations are usually handled using tools like **Flyway** or **Liquibase** instead of automatic schema updates.
-
----
-
-# Author
-
-Software Engineering Lab
-Enterprise Application Development
-Addis Ababa University
