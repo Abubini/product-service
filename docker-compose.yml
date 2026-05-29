@@ -1,0 +1,27 @@
+version: '3.9'
+
+services:
+
+  db:
+    image: postgres:15-alpine
+    container_name: product-service-db
+
+    environment:
+      POSTGRES_DB: product-service
+      POSTGRES_USER: product-service
+      POSTGRES_PASSWORD: product-service_dev_pass
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - product-service_pg_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U product-service"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  product-service_pg_data:

@@ -14,6 +14,7 @@ public class Product {
     @Column(nullable = false)
     private double price;
     @Min(value = 0, message = "Stock quantity cannot be negative")
+    @Column(name = "stock")
     private int stockQty;
     @NotBlank(message = "Category is required")
     private String category;
